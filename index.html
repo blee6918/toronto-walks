@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFF8F0">
+<title>Toronto polaroid walks</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3b3a38;--ln:#6b625c;--bg:#FFF8F0;--pk:#F2C4C4;--sk:#CFE3E8;--mt:#CFE3D4;--red:#C8453F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.3 'Patrick Hand','Comic Sans MS',cursive}
+#app{max-width:430px;min-height:100vh;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:16px}
+h1,h2,p{margin:0}h1{font-size:42px;line-height:1.05;font-weight:400}h2{font-size:30px;line-height:1.05;font-weight:400}
+a{color:var(--ink)}
+button,.btn{font:inherit;min-height:52px;border:2px solid var(--ink);border-radius:26px;background:var(--pk);color:var(--ink);padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.ghost{background:#fff}.round{width:48px;padding:0;min-height:48px;border-radius:50%;font-size:26px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;gap:12px}.row>*{flex:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ctr{text-align:center;font-size:18px;line-height:1.15}
+.dots{display:flex;gap:5px}.dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink)}.dot.f{background:var(--pk)}
+.pol{position:relative;background:#fff;border:2px solid var(--ln);padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;box-shadow:2px 3px 0 rgba(59,58,56,.15)}
+.ph{aspect-ratio:1;border:2px dashed var(--ln);background:#F3E6DA;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;padding:6px}
+.pol.f .ph{border:2px solid var(--ln);padding:0;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;animation:dev 1.6s ease-out}
+@keyframes dev{from{filter:brightness(2.2) saturate(0) blur(6px);opacity:.3}to{filter:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ph img{animation:none}}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.ph:focus-within{outline:3px solid var(--red);outline-offset:3px}
+.tape{position:absolute;left:50%;top:-10px;width:64px;height:18px;margin-left:-32px;background:var(--pk);opacity:.85;transform:rotate(-3deg)}
+.cap{border:0;border-bottom:2px solid var(--ln);font:inherit;font-size:18px;width:100%;background:transparent;color:var(--ink);text-align:center;min-height:30px}
+.cap::placeholder{color:var(--ln)}
+.card{display:flex;flex-direction:column;gap:12px;padding:14px;border:2px solid var(--ink);box-shadow:3px 4px 0 rgba(59,58,56,.18);text-decoration:none;color:var(--ink)}
+.card.lock{background:#EDE8E3;border-style:dashed}
+.num{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.minis{display:flex;gap:8px}.mini{width:26px;height:32px;background:#fff;border:2px solid var(--ln)}.mini.f{background:var(--sk)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;padding:6px 4px}
+.muted{color:var(--ln)}.note{background:#fff;border:2px dashed var(--ln);padding:10px 12px;font-size:18px}
+.link{background:none;border:0;min-height:44px;text-decoration:underline;color:var(--ln);font-size:17px}
+button,.btn{transition:transform .15s,background-color .2s}
+button:active,.btn:active{transform:scale(.96)}
+a.card{transition:transform .2s}a.card:hover{transform:translate(-1px,-3px)}
+.dot{transition:background-color .35s}
+@keyframes in{from{opacity:0;transform:translate(var(--dx,0),var(--dy,10px))}to{opacity:1;transform:none}}
+#app.in>*{animation:in .45s cubic-bezier(.2,.7,.2,1) both}
+#app.in>*:nth-child(2){animation-delay:.05s}#app.in>*:nth-child(3){animation-delay:.1s}#app.in>*:nth-child(4){animation-delay:.15s}#app.in>*:nth-child(5){animation-delay:.2s}#app.in>*:nth-child(n+6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){#app.in>*{animation:none}button,.btn,a.card,.dot{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const I='#3b3a38',PK='#F2C4C4',SK='#CFE3E8',RED='#C8453F',MT='#CFE3D4';
+const W=`stroke="${I}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const D=[
+ {n:'Kensington',c:'var(--pk)',s:[['Thrift stores','Hit up the thrifts and choose an item below $40.'],['Sleepy Petes','Hit up Sleepy Petes for a sando.'],['Better Gift Shop','Hit up Better Gift Shop.'],['Pamenar','Head up to Pamenar for a drink.'],['Graffiti hunt','Find some cool graffiti in the area.']]},
+ {n:'Yorkville',c:'var(--sk)',s:[['Mandys','Go to Mandys for brunch and coffee.'],['Kith','Head to Kith for Kith treats.'],['The Chanel door','Take a photo of the Chanel door.'],['Toronto Public Library','Take photos at the Toronto Public Library.']]},
+ {n:'High Park',c:'var(--mt)',s:[['Cosette','Head to Cosette for coffee.'],["The Monkey's Paw",'Head to the Monkey\'s Paw for a Biblio-Mat.'],['High Park','Walk through High Park.'],['Scout','Head to Scout in Roncesvalles.']]}
+];
+/* ---------- art ---------- */
+const tower=(h,a='')=>`<svg viewBox="0 0 60 200" width="${h*.3}" height="${h}" ${a} aria-hidden="true"><polygon points="16,198 25,150 27,84 33,84 35,150 44,198" fill="#fff" ${W}/><polygon points="28.5,78 29.3,52 30.7,52 31.5,78" fill="#fff" ${W}/><ellipse cx="30" cy="92" rx="19" ry="5" fill="${PK}" ${W}/><rect x="13" y="78" width="34" height="14" rx="3" fill="${SK}" ${W}/><ellipse cx="30" cy="78" rx="17" ry="4" fill="#fff" ${W}/><ellipse cx="30" cy="50" rx="6" ry="3" fill="${PK}" ${W}/><polygon points="29.2,50 30,6 30.8,50" fill="${I}" ${W}/><circle cx="30" cy="5" r="2.6" fill="${RED}" ${W}/></svg>`;
+const skyline=()=>{let f='',t='';for(const x of[114,120,126,132])f+=`<line x1="${x}" y1="58" x2="${x}" y2="165" ${W}/>`;for(let y=110;y<165;y+=10)t+=`<line x1="232" y1="${y}" x2="258" y2="${y}" ${W}/>`;
+return `<svg viewBox="0 0 342 170" role="img" aria-label="Toronto skyline with the CN Tower" style="display:block;width:100%;background:#fff;border:2px solid var(--ln)"><circle cx="312" cy="30" r="14" fill="${PK}" ${W}/><path d="M12,165 A40,36 0 0 1 92,165 Z" fill="#fff" ${W}/><path d="M52,129 L52,165 M32,141 Q38,150 38,165 M72,141 Q66,150 66,165" fill="none" ${W}/><rect x="8" y="156" width="88" height="9" fill="${SK}" ${W}/><rect x="108" y="58" width="30" height="107" fill="${SK}" ${W}/>${f}<polygon points="200,165 200,88 214,70 228,88 228,165" fill="${PK}" ${W}/><rect x="232" y="100" width="26" height="65" fill="#fff" ${W}/>${t}<rect x="264" y="124" width="46" height="41" fill="#fff" ${W}/><polygon points="260,124 287,102 314,124" fill="${MT}" ${W}/>${tower(157,'x="153" y="8"')}<line x1="0" y1="165" x2="342" y2="165" ${W}/></svg>`};
+const car=w=>{let k='';for(let i=0;i<5;i++)k+=`<rect x="${12+i*21}" y="17" width="15" height="10" rx="2" fill="${SK}" ${W}/>`;
+return `<svg viewBox="0 0 120 58" width="${w}" height="${w*.483}" aria-hidden="true"><polyline points="52,12 64,3 84,3" fill="none" ${W}/><rect x="4" y="12" width="112" height="30" rx="7" fill="${RED}" ${W}/>${k}<rect x="5" y="32" width="110" height="4" fill="#fff"/><circle cx="24" cy="46" r="5" fill="#fff" ${W}/><circle cx="96" cy="46" r="5" fill="#fff" ${W}/><line x1="0" y1="52" x2="120" y2="52" ${W}/></svg>`};
+const raccoon=w=>`<svg viewBox="0 0 150 110" width="${w}" height="${w*.733}" aria-hidden="true"><g transform="translate(128,74) rotate(28)"><ellipse rx="13" ry="32" fill="#D6D1CA" ${W}/><path d="M-9,-18H9M-12,0H12M-10,17H10" stroke="${I}" stroke-width="7"/></g><polygon points="20,40 22,8 48,26" fill="#B9B4AE" ${W}/><polygon points="100,40 98,8 72,26" fill="#B9B4AE" ${W}/><ellipse cx="60" cy="64" rx="46" ry="38" fill="#E8E4DF" ${W}/><path d="M16,56 Q60,36 104,56 L98,74 Q60,60 22,74 Z" fill="${I}"/><ellipse cx="42" cy="62" rx="8" ry="7" fill="#fff"/><ellipse cx="78" cy="62" rx="8" ry="7" fill="#fff"/><circle cx="43" cy="63" r="3.2" fill="${I}"/><circle cx="77" cy="63" r="3.2" fill="${I}"/><ellipse cx="60" cy="84" rx="16" ry="11" fill="#fff" ${W}/><ellipse cx="60" cy="79" rx="5.5" ry="3.8" fill="${I}"/><path d="M54,88 Q60,92 66,88" fill="none" ${W}/></svg>`;
+const lock=`<svg viewBox="0 0 24 26" width="22" height="24" role="img" aria-label="Locked"><path d="M7,11V8a5,5 0 0 1 10,0V11" fill="none" stroke="${I}" stroke-width="2.5" stroke-linecap="round"/><rect x="3" y="11" width="18" height="13" rx="3" fill="${PK}" stroke="${I}" stroke-width="2"/></svg>`;
+/* ---------- photo storage (IndexedDB, in this browser only) ---------- */
+let db=null,P={},U={},mem=false;
+const ready=new Promise(ok=>{try{const r=indexedDB.open('toronto-polaroid-walks',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');
+ r.onsuccess=()=>{db=r.result;const c=db.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const x=c.result;if(x){P[x.key]=x.value;x.continue()}else ok()};c.onerror=()=>ok()};
+ r.onerror=r.onblocked=()=>{mem=true;ok()}}catch(e){mem=true;ok()}});
+const save=(k,v)=>{P[k]=v;if(db)try{db.transaction('p','readwrite').objectStore('p').put(v,k)}catch(e){mem=true}};
+const wipe=()=>{P={};Object.values(U).forEach(URL.revokeObjectURL);U={};if(db)db.transaction('p','readwrite').objectStore('p').clear()};
+const url=k=>U[k]||(U[k]=URL.createObjectURL(P[k].b));
+const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,1200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.82)};i.onerror=no;i.src=u});
+const key=(d,i)=>d+'-'+i,has=(d,i)=>!!P[key(d,i)];
+const count=d=>D[d].s.filter((_,i)=>has(d,i)).length,done=d=>count(d)===D[d].s.length,open=d=>d===0||done(d-1);
+const firstMissing=d=>Math.max(0,D[d].s.findIndex((_,i)=>!has(d,i)));
+/* ---------- views ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tilt=[-3,3,2,-2,3,-3];
+const pol=(w,r,inner)=>`<div class="pol" style="width:${w}px;transform:rotate(${r}deg)">${inner}</div>`;
+const welcome=()=>`<p class="muted">Three days, a pocketful of polaroids</p><h1>Toronto, one polaroid at a time</h1><p>Pick a neighbourhood, visit each stop, and snap a photo to fill its polaroid. Fill them all to unlock the next day.</p>${skyline()}<div style="border-bottom:3px dashed var(--ln);padding-left:8px">${car(96)}</div><div style="display:flex;justify-content:space-between;padding:8px 4px">${[-6,4,-3,5,-4].map(r=>`<div class="pol" style="width:58px;height:70px;transform:rotate(${r}deg)"></div>`).join('')}</div><div style="flex:1"></div><a class="btn" href="#/days">Pick a day</a>`;
+const days=()=>`<div class="top"><a class="btn ghost round" href="#/" aria-label="Back to welcome">&lsaquo;</a><h2>Pick a day</h2><span style="width:48px"></span></div>${mem?'<p class="note">This browser can\'t save photos, so they will disappear when you close the page.</p>':''}`+D.map((d,i)=>{
+ const o=open(i),n=count(i),t=d.s.length,minis=d.s.map((_,j)=>`<span class="mini${has(i,j)?' f':''}"></span>`).join('');
+ const head=`<div style="display:flex;align-items:center;gap:12px"><div class="num">${o?i+1:lock}</div><div><div style="font-size:17px">Day ${i+1}: ${n} of ${t} photos</div><h2>${d.n}</h2></div></div>`;
+ return o?`<a class="card" style="background:${d.c}" href="#/d/${i}/s/${done(i)?0:firstMissing(i)}">${head}<div class="minis">${minis}</div></a>`
+  :`<div class="card lock">${head}<div class="minis">${minis}</div><p>Fill every polaroid in day ${i} to unlock</p></div>`}).join('')+`<div style="flex:1"></div><button class="link" data-reset>Clear all photos</button>`;
+const stop=(d,i)=>{const k=key(d,i),r=P[k],s=D[d].s[i],last=i===D[d].s.length-1;
+ const ph=r?`<label class="ph"><img src="${url(k)}" alt="Your photo at ${esc(s[0])}"><input class="sr" type="file" accept="image/*" aria-label="Replace photo"></label>`
+  :`<label class="ph"><svg viewBox="0 0 44 36" width="40" height="33" aria-hidden="true"><rect x="3" y="8" width="38" height="25" rx="5" fill="#fff" ${W}/><rect x="14" y="3" width="14" height="8" rx="2" fill="#fff" ${W}/><circle cx="22" cy="21" r="7" fill="${SK}" ${W}/></svg>Tap to add your photo<input class="sr" type="file" accept="image/*"></label>`;
+ return `<div class="top"><a class="btn ghost round" href="#/days" aria-label="Back to days">&lsaquo;</a><div class="ctr">Day ${d+1}: ${D[d].n}<br>Stop ${i+1} of ${D[d].s.length}</div><div class="dots" aria-hidden="true">${D[d].s.map((_,j)=>`<span class="dot${has(d,j)?' f':''}"></span>`).join('')}</div></div>
+ <div style="align-self:center;width:min(100%,300px);position:relative;margin:10px 0"><div class="pol${r?' f':''}" style="transform:rotate(-2deg)"><span class="tape"></span>${ph}<input class="cap" data-cap placeholder="Write a caption" maxlength="40" aria-label="Caption" value="${r?esc(r.c||''):''}"${r?'':' disabled'}></div><div style="position:absolute;right:-26px;bottom:-6px">${tower(84)}</div></div>
+ <h2>${esc(s[0])}</h2><p>${esc(s[1])}</p><div style="flex:1"></div>
+ <div class="row"><a class="btn ghost" href="${i?`#/d/${d}/s/${i-1}`:'#/days'}">Back</a><a class="btn" href="${last?`#/d/${d}/wall`:`#/d/${d}/s/${i+1}`}">${last?'See my wall':'Next stop'}</a></div>`};
+const wall=d=>{const ok=done(d),nx=D[d+1],m=D[d].s.length-count(d);
+ const cells=D[d].s.map((s,i)=>{const k=key(d,i),r=P[k];return `<div style="justify-self:center;width:100%">${pol(150,tilt[i%6],`<span class="tape"></span>${r?`<div class="ph" style="cursor:default;padding:0"><img src="${url(k)}" alt="${esc(s[0])}"></div><div class="ctr">${esc(r.c||s[0])}</div>`:`<a class="ph" href="#/d/${d}/s/${i}" style="text-decoration:none;color:var(--ink)">Add a photo for ${esc(s[0])}</a>`}`).replace('width:150px','width:100%;max-width:170px')}</div>`}).join('');
+ return `<div class="top"><a class="btn ghost round" href="#/days" aria-label="Back to days">&lsaquo;</a><h2>Day ${d+1}: ${D[d].n}</h2><span style="width:48px"></span></div><div class="grid">${cells}<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">${raccoon(110)}<span>${ok?'You did it!':m+' to go'}</span></div></div>
+ ${ok?(nx?`<p class="note">Day ${d+2}: ${nx.n} is unlocked.</p><a class="btn" href="#/d/${d+1}/s/0">Start day ${d+2}</a>`:'<p class="note">That is every day done. What a walk!</p><a class="btn" href="#/days">Back to all days</a>'):`<p class="note">Fill the remaining ${m===1?'polaroid':m+' polaroids'} to unlock ${nx?'day '+(d+2):'the finish'}.</p><a class="btn" href="#/d/${d}/s/${firstMissing(d)}">Keep going</a>`}`};
+/* ---------- routing ---------- */
+let prev=null;function render(anim=true){const h=location.hash.slice(1)||'/',m=h.match(/^\/d\/(\d)\/(?:s\/(\d+)|wall)$/);let v,cur=null;
+ if(m){const d=+m[1],i=m[2]==null?null:+m[2];if(!D[d]||!open(d)||(i!==null&&!D[d].s[i])){location.hash='#/days';return}v=i===null?wall(d):stop(d,i);if(i!==null)cur={d,i}}
+ else v=h==='/days'?days():welcome();
+ $app.className='';$app.innerHTML=v;
+ if(anim){const side=cur&&prev&&cur.d===prev.d&&cur.i!==prev.i;$app.style.setProperty('--dx',side?(cur.i>prev.i?'32px':'-32px'):'0px');$app.style.setProperty('--dy',side?'0px':'12px');void $app.offsetWidth;$app.classList.add('in');window.scrollTo(0,0)}
+ prev=cur}
+const $app=document.getElementById('app');
+document.addEventListener('change',async e=>{const t=e.target,m=location.hash.match(/\/d\/(\d)\/s\/(\d+)/);if(!m)return;const k=key(+m[1],+m[2]);
+ if(t.matches('input[type=file]')&&t.files[0]){try{const b=await shrink(t.files[0]);if(U[k]){URL.revokeObjectURL(U[k]);delete U[k]}save(k,{b,c:(P[k]||{}).c||''});render(false)}catch(x){alert('That photo could not be read. Try a different one.')}}
+ else if(t.matches('[data-cap]')&&P[k])save(k,{b:P[k].b,c:t.value})});
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]')&&confirm('Clear every saved photo on this device?')){wipe();render()}});
+addEventListener('hashchange',render);
+ready.then(()=>{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();render()});
+</script>
+</body>
+</html>
